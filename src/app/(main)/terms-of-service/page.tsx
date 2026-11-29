@@ -1,15 +1,41 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/site/Icon';
+import { buildPageJsonLd, SITE_URL } from '@/lib/schema';
+
+const PAGE_TITLE = 'Terms of Service & Booking Policies | Viva La Beauty Wax';
+const PAGE_DESCRIPTION =
+  'Review Viva La Beauty Wax’s appointment, deposit and cancellation policies for waxing services in Sugar Land. Bookings and payments are handled by GlossGenius.';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Viva La Beauty Wax',
-  description:
-    'These terms explain how to book a service with Viva La Beauty Wax and what to expect if your plans change.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: `${SITE_URL}/terms-of-service/`,
+  },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/terms-of-service/`,
+  },
+  twitter: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 export default function TermsOfServicePage() {
+  const jsonLd = buildPageJsonLd({
+    path: '/terms-of-service/',
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  });
+
   return (
     <main className="policy" id="main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="policy-hero">
         <div className="wrap">
           <a className="text-link policy-back" href="/">
@@ -23,7 +49,6 @@ export default function TermsOfServicePage() {
             These terms explain how to book a service with Viva La Beauty Wax and what to expect if
             your plans change.
           </p>
-          <span className="policy-draft">Draft for studio review</span>
         </div>
       </div>
       <div className="wrap policy-layout">
@@ -69,13 +94,14 @@ export default function TermsOfServicePage() {
             <h2>Deposits and payments</h2>
             <p>
               GlossGenius displays the required deposit, if any, for the service you select. The
-              amount varies by service. Review the payment and deposit terms presented during booking
-              before you confirm.
+              amount varies by service. Review the payment and deposit terms presented during
+              booking before you confirm.
             </p>
             <p>
-              If you have questions about how a deposit is handled after a cancellation or reschedule,{' '}
-              <a href="https://vivalabeautywax.glossgenius.com/contact">contact the studio</a> before
-              booking.
+              If you have questions about how a deposit is handled after a cancellation or
+              reschedule,{' '}
+              <a href="https://vivalabeautywax.glossgenius.com/contact">contact the studio</a>{' '}
+              before booking.
             </p>
           </section>
           <section id="cancellations">
@@ -86,17 +112,21 @@ export default function TermsOfServicePage() {
               scheduled service price.
             </p>
             <p>
-              Use the link in your booking confirmation to manage your appointment, or call the studio
-              if you need help.
+              Use the link in your booking confirmation to manage your appointment, or call the
+              studio if you need help.
             </p>
           </section>
           <section id="appointments">
             <h2>Your appointment</h2>
             <p>
               Let Vanessa know before your wax about any sensitivities or skin concerns that could
-              affect your service. If you’re running late or need an accommodation, contact the studio.
+              affect your service. If you’re running late or need an accommodation, contact the
+              studio.
             </p>
-            <p>Waxing is a cosmetic service. Timing can vary with the service you select and any add-ons.</p>
+            <p>
+              Waxing is a cosmetic service. Timing can vary with the service you select and any
+              add-ons.
+            </p>
           </section>
           <section id="third-party">
             <h2>Online booking and third-party sites</h2>

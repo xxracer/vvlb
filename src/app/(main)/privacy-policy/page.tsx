@@ -1,15 +1,41 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/site/Icon';
+import { buildPageJsonLd, SITE_URL } from '@/lib/schema';
+
+const PAGE_TITLE = 'Privacy Policy | Viva La Beauty Wax, Sugar Land';
+const PAGE_DESCRIPTION =
+  'Learn how Viva La Beauty Wax handles contact and appointment information, external booking links and privacy requests for its Sugar Land waxing studio.';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Viva La Beauty Wax',
-  description:
-    'This notice explains how Viva La Beauty Wax handles information when you visit our site, contact the studio, or book a service.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: `${SITE_URL}/privacy-policy/`,
+  },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/privacy-policy/`,
+  },
+  twitter: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 export default function PrivacyPolicyPage() {
+  const jsonLd = buildPageJsonLd({
+    path: '/privacy-policy/',
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  });
+
   return (
     <main className="policy" id="main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="policy-hero">
         <div className="wrap">
           <a className="text-link policy-back" href="/">
@@ -23,7 +49,6 @@ export default function PrivacyPolicyPage() {
             This notice explains how Viva La Beauty Wax handles information when you visit our site,
             contact the studio, or book a service.
           </p>
-          <span className="policy-draft">Draft for studio review</span>
         </div>
       </div>
       <div className="wrap policy-layout">
@@ -51,8 +76,8 @@ export default function PrivacyPolicyPage() {
           <section id="collection">
             <h2>Information we receive</h2>
             <p>
-              If you call or message us, we receive the contact information and details you choose to
-              share. When you book through GlossGenius, we receive appointment and client details
+              If you call or message us, we receive the contact information and details you choose
+              to share. When you book through GlossGenius, we receive appointment and client details
               needed to provide your service, such as your name, contact details, selected service,
               and appointment time.
             </p>
@@ -68,34 +93,34 @@ export default function PrivacyPolicyPage() {
               reminders, respond to questions, and maintain records for studio operations.
             </p>
             <p>
-              If you receive promotional messages from the studio, follow the opt-out instructions in
-              the message or contact us to update your preferences.
+              If you receive promotional messages from the studio, follow the opt-out instructions
+              in the message or contact us to update your preferences.
             </p>
           </section>
           <section id="providers">
             <h2>Service providers and links</h2>
             <p>
-              We use GlossGenius to manage online bookings and payments. Website hosting and security
-              providers may receive technical information such as your IP address, browser type, and
-              request logs to deliver and protect the site.
+              We use GlossGenius to manage online bookings and payments. Website hosting and
+              security providers may receive technical information such as your IP address, browser
+              type, and request logs to deliver and protect the site.
             </p>
             <p>
               When you visit GlossGenius, Google Maps, or social media through a link on this site,
-              those services may collect information and use cookies under their own policies. See the{' '}
-              <a href="https://glossgenius.com/legal/privacy">GlossGenius Privacy Policy</a> for details
-              about its services.
+              those services may collect information and use cookies under their own policies. See
+              the <a href="https://glossgenius.com/legal/privacy">GlossGenius Privacy Policy</a> for
+              details about its services.
             </p>
           </section>
           <section id="retention">
             <h2>Records and privacy choices</h2>
             <p>
-              We keep information as needed to manage appointments, resolve questions or disputes, and
-              meet recordkeeping obligations.
+              We keep information as needed to manage appointments, resolve questions or disputes,
+              and meet recordkeeping obligations.
             </p>
             <p>
-              You can contact us to ask about information you have shared with the studio or to request
-              a correction or deletion. We may ask for details to verify your request and may retain
-              records where required by law.
+              You can contact us to ask about information you have shared with the studio or to
+              request a correction or deletion. We may ask for details to verify your request and
+              may retain records where required by law.
             </p>
           </section>
           <section id="contact">
@@ -103,7 +128,8 @@ export default function PrivacyPolicyPage() {
             <p>
               Call <a href="tel:+18323161814">(832) 316-1814</a> or{' '}
               <a href="https://vivalabeautywax.glossgenius.com/contact">send the studio a message</a>{' '}
-              about this policy or your information. Please leave payment card details out of messages.
+              about this policy or your information. Please leave payment card details out of
+              messages.
             </p>
             <p>
               Viva La Beauty Wax

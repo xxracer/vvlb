@@ -1,36 +1,65 @@
 import type { Metadata } from 'next';
 import Icon from '@/components/site/Icon';
+import { buildPageJsonLd, SITE_URL } from '@/lib/schema';
+
+const PAGE_TITLE = 'Waxing & Brazilian Wax in Sugar Land | Viva La Beauty Wax';
+const PAGE_DESCRIPTION =
+  'Enjoy private luxury waxing in Sugar Land with Vanessa. Explore 15 minute women’s Brazilians, men’s Brazilian waxing, full body services and prices.';
+const DIRECTIONS_URL =
+  'https://www.google.com/maps/dir/?api=1&destination=Viva+La+Beauty,+15315+Southwest+Fwy,+Sugar+Land,+TX+77478&destination_place_id=ChIJK6tHHNTnQIYRcJ8W5BN6-jg';
 
 export const metadata: Metadata = {
-  title: '15-Minute Brazilian Wax in Sugar Land, TX | Viva La Beauty Wax',
-  description:
-    'Viva La Beauty Wax specializes in 15-minute women’s Brazilians, men’s waxing, and full-body waxing in Sugar Land. Houston’s Best Gold Winner in 2025 and 2026.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/`,
+  },
+  twitter: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  },
 };
 
 export default function HomePage() {
+  const jsonLd = buildPageJsonLd({
+    path: '/',
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+  });
+
   return (
     <main id="main">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <section className="hero">
         <div className="wrap hero-layout">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span></span> Speed waxing in Sugar Land, TX
+              <span></span> Your private luxury waxing studio
             </p>
             <h1>
-              15-minute
+              Brazilian Waxing
               <br />
-              <em>Brazilians.</em>
+              <em>in Sugar Land, TX</em>
             </h1>
             <p className="hero-description">
-              Our signature women’s Brazilian takes just 15 minutes. Book women’s and men’s
-              Brazilians, full-body waxing, and more with Vanessa in her private Sugar Land studio.
+              Enjoy a private, luxury waxing experience in Sugar Land. From signature 15 minute
+              women’s Brazilians to men’s Brazilian waxing and full body services, Vanessa brings
+              over 12 years of experience and personalized care to every appointment.
             </p>
             <div className="hero-actions">
               <a className="button" href="https://vivalabeautywax.glossgenius.com/services">
                 Book an Appointment
                 <Icon name="arrow-up-right" />
               </a>
-              <a className="text-link" href="#services">
+              <a className="text-link" href="/services">
                 Explore Services <Icon name="arrow-down" />
               </a>
             </div>
@@ -49,12 +78,14 @@ export default function HomePage() {
             <div className="carousel-track">
               <figure className="carousel-slide studio">
                 <img
-                  src="/assets/studio.jpg"
-                  width="960"
-                  height="1280"
                   alt="Waxing treatment room at Viva La Beauty in Sugar Land"
-                  fetchPriority="high"
                   decoding="async"
+                  fetchPriority="high"
+                  height="1280"
+                  sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1100px) 48vw, 600px"
+                  src="/assets/studio-960.webp"
+                  srcSet="/assets/studio-480.webp 480w, /assets/studio-800.webp 800w, /assets/studio-960.webp 960w"
+                  width="960"
                 />
                 <figcaption>
                   <span>Inside Viva La Beauty</span>The Sugar Land studio
@@ -70,9 +101,11 @@ export default function HomePage() {
           <div className="award-main">
             <img
               className="award-logo"
-              src="/assets/houstons-best-2025-winner.png"
-              width="1344"
-              height="672"
+              src="/assets/houstons-best-480.webp"
+              width="480"
+              height="240"
+              loading="lazy"
+              decoding="async"
               alt="Houston’s Best 2025 Hair Removal Winner"
             />
             <div>
@@ -80,7 +113,11 @@ export default function HomePage() {
               <h2 id="award-heading">Voted Houston’s Best</h2>
             </div>
           </div>
-          <div className="award-years" aria-label="Official Houston’s Best results">
+          <div
+            className="award-years"
+            role="group"
+            aria-label="Official Houston’s Best results"
+          >
             <a
               href="https://houstonsbest.com/2025-houstons-best-winners/"
               aria-label="Houston’s Best 2025 award results"
@@ -88,7 +125,10 @@ export default function HomePage() {
               <span>2025</span>
               <Icon name="arrow-up-right" />
             </a>
-            <a href="https://houstonsbest.com/winners/" aria-label="Houston’s Best 2026 award results">
+            <a
+              href="https://houstonsbest.com/winners/"
+              aria-label="Houston’s Best 2026 award results"
+            >
               <span>2026</span>
               <Icon name="arrow-up-right" />
             </a>
@@ -105,8 +145,8 @@ export default function HomePage() {
               </p>
               <h2 id="services-heading">Most loved services</h2>
             </div>
-            <a className="text-link" href="https://vivalabeautywax.glossgenius.com/services">
-              View All Services
+            <a className="text-link" href="/services">
+              View Services &amp; Prices
               <Icon name="arrow-up-right" />
             </a>
           </div>
@@ -115,8 +155,8 @@ export default function HomePage() {
               <figure className="service-photo womens-coverage">
                 <img
                   src="/assets/womens-brazilian-photo.webp"
-                  width="1200"
-                  height="1685"
+                  width="855"
+                  height="1200"
                   loading="lazy"
                   decoding="async"
                   alt="Photo of a woman in black bikini briefs with an outline marking front Brazilian wax coverage"
@@ -127,7 +167,9 @@ export default function HomePage() {
                 <span className="service-feature">Signature</span>
               </figure>
               <div className="service-content">
-                <h3>Women’s Brazilian</h3>
+                <h3>
+                  <a href="/brazilian-wax-sugar-land">Women’s Brazilian</a>
+                </h3>
                 <p>Our signature speed wax with a butt strip included. First visits are $70.</p>
                 <div className="service-meta">
                   <strong>$55+</strong>
@@ -142,6 +184,12 @@ export default function HomePage() {
                 >
                   Book service
                   <Icon name="arrow-up-right" />
+                </a>
+                <a className="service-details" href="/brazilian-wax-sugar-land">
+                  Service details &amp; pricing{' '}
+                  <span aria-hidden="true">
+                    <Icon name="arrow-right" />
+                  </span>
                 </a>
               </div>
             </article>
@@ -160,7 +208,9 @@ export default function HomePage() {
                 </svg>
               </figure>
               <div className="service-content">
-                <h3>Men’s Brazilian</h3>
+                <h3>
+                  <a href="/mens-brazilian-wax-sugar-land">Men’s Brazilian</a>
+                </h3>
                 <p>Private, precise Brazilian waxing. First visits are $90.</p>
                 <div className="service-meta">
                   <strong>$80+</strong>
@@ -176,14 +226,20 @@ export default function HomePage() {
                   Book service
                   <Icon name="arrow-up-right" />
                 </a>
+                <a className="service-details" href="/mens-brazilian-wax-sugar-land">
+                  Service details &amp; pricing{' '}
+                  <span aria-hidden="true">
+                    <Icon name="arrow-right" />
+                  </span>
+                </a>
               </div>
             </article>
             <article className="service-card">
               <figure className="service-photo">
                 <img
                   src="/assets/full-leg-wax-service.webp"
-                  width="1448"
-                  height="1086"
+                  width="900"
+                  height="675"
                   loading="lazy"
                   decoding="async"
                   alt="Legs shown from the thighs to the ankles"
@@ -212,8 +268,8 @@ export default function HomePage() {
               <figure className="service-photo">
                 <img
                   src="/assets/brow-wax-service.webp"
-                  width="1448"
-                  height="1086"
+                  width="900"
+                  height="675"
                   loading="lazy"
                   decoding="async"
                   alt="Close-up of two naturally shaped brows"
@@ -240,8 +296,9 @@ export default function HomePage() {
             </article>
           </div>
           <p className="service-note">
-            Explore the full menu for underarms, bikini, chest, back, and face waxing. Dashed outlines
-            show front Brazilian wax coverage. See your booking option for butt strip details.
+            Explore the full menu for underarms, bikini, chest, back, and face waxing. Dashed
+            outlines show front Brazilian wax coverage. See your booking option for butt strip
+            details.
           </p>
         </div>
       </section>
@@ -260,8 +317,8 @@ export default function HomePage() {
               Waxing <em>memberships.</em>
             </h2>
             <p>
-              If you book the same services regularly, browse the studio’s memberships to find a plan
-              that fits your routine.
+              If you book the same services regularly, browse the studio’s memberships to find a
+              plan that fits your routine.
             </p>
             <a
               className="text-link"
@@ -310,12 +367,14 @@ export default function HomePage() {
         <div className="wrap about-layout">
           <figure className="about-photo studio-action">
             <img
-              src="/assets/vanessa-preparing-wax.webp"
-              width="1242"
-              height="2208"
               alt="Vanessa preparing wax at Viva La Beauty"
-              loading="lazy"
               decoding="async"
+              height="1422"
+              loading="lazy"
+              sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1100px) 48vw, 600px"
+              src="/assets/vanessa-preparing-wax-800.webp"
+              srcSet="/assets/vanessa-preparing-wax-480.webp 480w, /assets/vanessa-preparing-wax-800.webp 800w"
+              width="800"
             />
             <figcaption>
               <Icon name="pin" /> Sugar Land, Texas <span>Suite 192</span>
@@ -326,23 +385,33 @@ export default function HomePage() {
               <span></span> Meet Vanessa
             </p>
             <h2 id="about-heading">
-              Beauty is an <em>art form.</em>
+              Your Sugar Land
+              <br />
+              <em>waxing specialist.</em>
             </h2>
             <p>
-              Vanessa Avellaneda, founder and licensed esthetician, has spent more than 12 years
-              refining her waxing technique. She brings a quick, thorough approach and one-on-one care
-              to every visit.
+              Vanessa Avellaneda brings more than 12 years of experience to Viva La Beauty Wax. As
+              the founder and licensed esthetician, she specializes in speed waxing, including{' '}
+              <a href="/brazilian-wax-sugar-land">women’s Brazilian wax appointments</a> booked for
+              just 15 minutes.
             </p>
             <p>
-              Whether it’s your first Brazilian, your regular wax, or prep for a competition, Vanessa
-              will walk you through what to expect.
+              Her private Sugar Land studio also offers{' '}
+              <a href="/mens-brazilian-wax-sugar-land">men’s Brazilian waxing</a>, full body waxing
+              and brow shaping. Vanessa uses both hard wax and soft wax, with a focus on thorough
+              hair removal and your comfort.
+            </p>
+            <p>
+              Whether you’re booking your first Brazilian or returning for your regular wax, you’ll
+              have time to ask questions and know what to expect. Visit Vanessa inside Image Salon
+              Studios, Suite 192.
             </p>
             <ul className="about-details">
               <li>
                 <Icon name="check" /> Personalized care
               </li>
               <li>
-                <Icon name="check" /> Premium hard wax
+                <Icon name="check" /> Hard wax and soft wax
               </li>
               <li>
                 <Icon name="check" /> Speed and precision
@@ -374,32 +443,35 @@ export default function HomePage() {
           </div>
           <div className="reviews-grid">
             <figure className="review-card">
-              <span className="stars" aria-label="5 stars">
+              <span className="stars" role="img" aria-label="5 stars">
                 ★★★★★
               </span>
-              <blockquote>“The experience was great”</blockquote>
+              <blockquote>“Vanessa is amazing!!”</blockquote>
               <figcaption>
-                <strong>Kyle Leinen</strong>
+                <strong>dawn Edwards</strong>
                 <span>Google review</span>
               </figcaption>
             </figure>
             <figure className="review-card">
-              <span className="stars" aria-label="5 stars">
+              <span className="stars" role="img" aria-label="5 stars">
                 ★★★★★
               </span>
-              <blockquote>“She is so kind and professional.”</blockquote>
+              <blockquote>
+                “Vanessa was professional, detailed, and made the whole experience way more
+                comfortable than I expected.”
+              </blockquote>
               <figcaption>
-                <strong>Stuti B</strong>
+                <strong>Michael p</strong>
                 <span>Google review</span>
               </figcaption>
             </figure>
             <figure className="review-card">
-              <span className="stars" aria-label="5 stars">
+              <span className="stars" role="img" aria-label="5 stars">
                 ★★★★★
               </span>
-              <blockquote>“Vanessa is thorough and provides the cleanest, most professional wax experience.”</blockquote>
+              <blockquote>“Vanessa did an amazing job!”</blockquote>
               <figcaption>
-                <strong>Zahra Rajpoot</strong>
+                <strong>Sarah Satani</strong>
                 <span>Google review</span>
               </figcaption>
             </figure>
@@ -433,11 +505,27 @@ export default function HomePage() {
             </details>
             <details className="faq-item">
               <summary>
+                <span>Do you use hard wax or soft wax?</span>
+                <Icon name="plus" />
+              </summary>
+              <p>
+                Vanessa uses both hard wax and soft wax. If you have a preference or questions about
+                the wax used for your service,{' '}
+                <a href="https://vivalabeautywax.glossgenius.com/contact">
+                  ask Vanessa before booking
+                </a>
+                .
+              </p>
+            </details>
+            <details className="faq-item">
+              <summary>
                 <span>How do I book an appointment?</span>
                 <Icon name="plus" />
               </summary>
               <p>
-                <a href="https://vivalabeautywax.glossgenius.com/services">Book through GlossGenius</a>{' '}
+                <a href="https://vivalabeautywax.glossgenius.com/services">
+                  Book through GlossGenius
+                </a>{' '}
                 to select your service and see available times.
               </p>
             </details>
@@ -460,8 +548,9 @@ export default function HomePage() {
                 <Icon name="plus" />
               </summary>
               <p>
-                Let your hair grow to about ¼ inch. Gently exfoliate the day before your visit, skip
-                lotions and oils on the day of, and wear loose, comfortable clothing.
+                Let your hair grow to about ¼ inch. Arrive with clean, dry skin and wear loose
+                clothing. Tell Vanessa about skin sensitivities, products and medications before
+                your visit.
               </p>
             </details>
             <details className="faq-item">
@@ -471,8 +560,8 @@ export default function HomePage() {
               </summary>
               <p>
                 The signature women’s Brazilian is booked for 15 minutes and the standard men’s
-                Brazilian for 20 minutes. Add-ons and other services have their own appointment
-                lengths in GlossGenius.
+                Brazilian for 20 minutes. Additional treatments and other services have their own
+                appointment lengths in GlossGenius.
               </p>
             </details>
             <details className="faq-item">
@@ -482,9 +571,9 @@ export default function HomePage() {
               </summary>
               <p>
                 Please give at least 24 hours’ notice if you need to cancel. Cancellations with less
-                than 24 hours’ notice and no-shows are subject to a fee of 100% of the scheduled
-                service price. See the <a href="/terms-of-service">Terms of Service</a> for booking and
-                deposit details.
+                than 24 hours’ notice and missed appointments are subject to a fee of 100% of the
+                scheduled service price. See the <a href="/terms-of-service">Terms of Service</a>{' '}
+                for booking and deposit details.
               </p>
             </details>
             <details className="faq-item">
@@ -493,16 +582,14 @@ export default function HomePage() {
                 <Icon name="plus" />
               </summary>
               <p>
-                Find us at{' '}
-                <a href="https://www.google.com/maps/place/Viva+La+Beauty/@29.6033214,-95.6124699,17z">
-                  15315 Southwest Fwy, Suite 192, Sugar Land, TX 77478
-                </a>
-                . Free parking is available on site.
+                Find us inside Image Salon Studios at{' '}
+                <a href={DIRECTIONS_URL}>15315 Southwest Fwy, Suite 192, Sugar Land, TX 77478</a>.
+                Contact Vanessa if you need help finding the suite.
               </p>
             </details>
             <details className="faq-item">
               <summary>
-                <span>Do you take walk-ins?</span>
+                <span>Do you take walk ins?</span>
                 <Icon name="plus" />
               </summary>
               <p>Visits are by appointment only. Book online to see the available times.</p>
@@ -518,15 +605,36 @@ export default function HomePage() {
           </h2>
           <div className="sponsor-links">
             <a href="https://officialalphaland.com/">
-              <img src="/assets/alphaland.png" alt="" loading="lazy" />
+              <img
+                src="/assets/alphaland.png"
+                alt=""
+                width="675"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              />
               <span>AlphaLand</span>
             </a>
             <a href="https://summershredding.com/">
-              <img src="/assets/summer-shredding.png" alt="" loading="lazy" />
+              <img
+                src="/assets/summer-shredding.png"
+                alt=""
+                width="1200"
+                height="628"
+                loading="lazy"
+                decoding="async"
+              />
               <span>Summer Shredding</span>
             </a>
             <a href="https://www.instagram.com/htx_posedown/">
-              <img src="/assets/htx-posedown.png" alt="" loading="lazy" />
+              <img
+                src="/assets/htx-posedown.png"
+                alt=""
+                width="320"
+                height="320"
+                loading="lazy"
+                decoding="async"
+              />
               <span>HTX Posedown</span>
             </a>
             <a href="https://musclebeachclassic.com/">
@@ -544,16 +652,17 @@ export default function HomePage() {
             </p>
             <h2 id="visit-heading">Ready for your next wax?</h2>
             <p>15315 Southwest Fwy, Suite 192, Sugar Land, TX 77478</p>
+            <p>Inside Image Salon Studios · By appointment only</p>
+            <p>
+              <a href="tel:+18323161814">(832) 316-1814</a>
+            </p>
           </div>
           <div className="visit-actions">
             <a className="button" href="https://vivalabeautywax.glossgenius.com/services">
               Book an Appointment
               <Icon name="arrow-up-right" />
             </a>
-            <a
-              className="text-link"
-              href="https://www.google.com/maps/place/Viva+La+Beauty/@29.6033214,-95.6124699,17z"
-            >
+            <a className="text-link" href={DIRECTIONS_URL}>
               Get Directions
               <Icon name="arrow-up-right" />
             </a>
