@@ -32,3 +32,10 @@ pnpm-debug.log*
 .turbo
 *.tsbuildinfo
 next-env.d.ts
+
+# Local ad-state fallback (dev only)
+/.data/
+
+# Playwright artifacts
+/test-results/
+/playwright-report/

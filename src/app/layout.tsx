@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import GoogleAnalytics from '@/components/layout/GoogleAnalytics';
+import AdsProvider from '@/components/ads/AdsProvider';
 import { SITE_URL } from '@/lib/schema';
 
 export const metadata: Metadata = {
@@ -68,8 +68,7 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning={true}>
-        <GoogleAnalytics />
-        {children}
+        <AdsProvider>{children}</AdsProvider>
       </body>
     </html>
   );
