@@ -14,6 +14,11 @@ export type SiteState = {
 const DEFAULT_ADS_STATE: AdsState = { enabled: false, updatedAt: null };
 const DEFAULT_SITE_STATE: SiteState = { enabled: true, updatedAt: null };
 const DEFAULT_FILE = '.data/ads-state.json';
+const SITE_READ_TIMEOUT_MS = 1_500;
+const SITE_CACHE_MAX_AGE_MS = 60_000;
+
+let siteCache: { state: SiteState; at: number } | null = null;
+let lastSiteErrorLogAt = 0;
 
 type FileState = {
   enabled: boolean;
@@ -60,6 +65,25 @@ function toIsoString(value: string | Date | null): string | null {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(
+      () => reject(new Error('ads-store: database timeout')),
+      ms
+    );
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      }
+    );
+  });
+}
+
 function stateFilePath(): string {
   return path.resolve(process.cwd(), process.env.ADS_STATE_FILE || DEFAULT_FILE);
 }
@@ -103,12 +127,12 @@ async function updateFileState(
 
 let tableReady: Promise<void> | null = null;
 
-async function getSql() {
+async function getSql(timeoutMs: number = 5_000) {
   const url = getDatabaseUrl();
   if (!url) throw new Error('No database URL configured.');
   const { neon } = await import('@neondatabase/serverless');
   return neon(url, {
-    fetchOptions: { signal: AbortSignal.timeout(5_000) },
+    fetchOptions: { signal: AbortSignal.timeout(timeoutMs) },
   });
 }
 
@@ -192,6 +216,20 @@ export async function getAdsState(): Promise<AdsState> {
   return (await getAdsStateResult()).state;
 }
 
+export function siteStateFromRow(row: SiteRow | undefined): SiteStateResult {
+  if (!row) {
+    return { state: DEFAULT_SITE_STATE, available: false };
+  }
+
+  return {
+    state: {
+      enabled: Boolean(row.site_enabled),
+      updatedAt: toIsoString(row.site_updated_at ?? null),
+    },
+    available: true,
+  };
+}
+
 export async function getSiteStateResult(): Promise<SiteStateResult> {
   if (!isDatabaseConfigured()) {
     const file = await readFileState();
@@ -202,24 +240,35 @@ export async function getSiteStateResult(): Promise<SiteStateResult> {
   }
 
   try {
-    const sql = await getSql();
-    await prepareDatabase(sql);
-    const rows = (await sql`
-      SELECT site_enabled, site_updated_at
-      FROM ads_settings
-      WHERE id = 1
-    `) as SiteRow[];
-    const row = rows[0];
-    return {
-      state: {
-        enabled: Boolean(row?.site_enabled),
-        updatedAt: toIsoString(row?.site_updated_at ?? null),
-      },
-      available: true,
-    };
+    const rows = await withTimeout(
+      (async () => {
+        const sql = await getSql(SITE_READ_TIMEOUT_MS);
+        await prepareDatabase(sql);
+        return (await sql`
+          SELECT site_enabled, site_updated_at
+          FROM ads_settings
+          WHERE id = 1
+        `) as SiteRow[];
+      })(),
+      SITE_READ_TIMEOUT_MS
+    );
+
+    const result = siteStateFromRow(rows[0]);
+    if (result.available) {
+      siteCache = { state: result.state, at: Date.now() };
+    }
+    return result;
   } catch (error) {
-    console.error('ads-store: failed to read site state from database', error);
-    return { state: DEFAULT_SITE_STATE, available: false };
+    if (Date.now() - lastSiteErrorLogAt > 60_000) {
+      lastSiteErrorLogAt = Date.now();
+      console.error('ads-store: failed to read site state from database', error);
+    }
+
+    const cachedState =
+      siteCache && Date.now() - siteCache.at < SITE_CACHE_MAX_AGE_MS
+        ? siteCache.state
+        : DEFAULT_SITE_STATE;
+    return { state: cachedState, available: false };
   }
 }
 
