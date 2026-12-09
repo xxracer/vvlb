@@ -14,7 +14,9 @@ async function login(page: Page, ip: string) {
   await page.goto(ADMIN_PATH);
   await page.getByLabel(/admin password/i).fill(PASSWORD);
   await page.getByRole('button', { name: /sign in/i }).click();
-  await expect(page.getByRole('switch')).toBeVisible();
+  await expect(
+    page.getByRole('switch', { name: /advertising enabled/i })
+  ).toBeVisible();
 }
 
 test('login rejects a wrong password then accepts the right one', async ({ page }) => {
@@ -30,19 +32,36 @@ test('login rejects a wrong password then accepts the right one', async ({ page 
 
   await page.getByLabel(/admin password/i).fill(PASSWORD);
   await page.getByRole('button', { name: /sign in/i }).click();
-  await expect(page.getByRole('switch')).toBeVisible();
+  await expect(
+    page.getByRole('switch', { name: /advertising enabled/i })
+  ).toBeVisible();
 });
 
 test('the switch persists the state', async ({ page }) => {
   await login(page, '203.0.113.22');
 
-  const toggle = page.getByRole('switch');
+  const toggle = page.getByRole('switch', { name: /advertising enabled/i });
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-checked', 'true');
 
   const res = await page.request.get('/api/ads/state');
   expect(await res.json()).toEqual({ enabled: true });
+});
+
+test('the website switch persists independently', async ({ page }) => {
+  await login(page, '203.0.113.25');
+
+  const siteSwitch = page.getByRole('switch', { name: /website enabled/i });
+  await expect(siteSwitch).toHaveAttribute('aria-checked', 'true');
+  await siteSwitch.click();
+  await expect(siteSwitch).toHaveAttribute('aria-checked', 'false');
+
+  const off = await page.request.get('/api/admin/site/state');
+  expect((await off.json()).enabled).toBe(false);
+
+  await siteSwitch.click();
+  await expect(siteSwitch).toHaveAttribute('aria-checked', 'true');
 });
 
 test('logout returns to the login form', async ({ page }) => {

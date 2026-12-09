@@ -110,6 +110,29 @@
   font-size: 0.9rem;
 }
 
+.setting {
+  display: grid;
+  gap: 14px;
+}
+
+.setting .status,
+.setting .meta {
+  margin: 0;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid var(--line, #e6d8d4);
+  margin: 26px 0;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted, #65565a);
+}
+
 .status {
   margin: 0 0 18px;
   font-size: 1.05rem;

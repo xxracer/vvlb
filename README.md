@@ -50,3 +50,12 @@ npm start
 ## Booking
 
 Booking and membership links point directly to the studio's public GlossGenius pages.
+
+## Studio control
+
+- **Hidden panel:** `/studio-control-7f3c9a2b` (unlisted, `noindex`, never linked).
+- **Password:** `ADMIN_ADS_PASSWORD` (local `.env` and Vercel environment variables).
+- **Storage:** Neon through `DATABASE_URL`, with a local `.data/ads-state.json` fallback. Tests run with `ADS_DISABLE_DB=1`, so they never touch Neon.
+- **Advertising switch:** ON loads the popunder, the 468×60 banner, and the per-click direct-link ads; OFF removes them.
+- **Website switch:** OFF makes every public page and the 404 page respond with a temporary 307 redirect to `https://vivalabeautywax.glossgenius.com/`. The panel and its APIs stay reachable. If the database is unavailable, the public site stays up (fail-open).
+- **Tests:** `npm run test:e2e` and `npm run test:store`. Screenshots are stored outside the repo in `%TEMP%\vlb-ads-preview`.

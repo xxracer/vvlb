@@ -78,10 +78,12 @@ test('admin pages are excluded from ads', async ({ page, request }) => {
   await page.goto(ADMIN_PATH);
   await page.getByLabel(/admin password/i).fill(PASSWORD);
   await page.getByRole('button', { name: /sign in/i }).click();
-  await expect(page.getByRole('switch')).toBeVisible();
+  await expect(
+    page.getByRole('switch', { name: /advertising enabled/i })
+  ).toBeVisible();
 
   await expect(page.locator('.ad-banner')).toHaveCount(0);
-  await page.getByRole('switch').click();
+  await page.getByRole('switch', { name: /advertising enabled/i }).click();
   expect(await openedAds(page)).toEqual([]);
 });
 

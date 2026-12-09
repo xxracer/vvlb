@@ -1,5 +1,7 @@
 export const ADS_ADMIN_PATH = '/studio-control-7f3c9a2b';
 
+export const GLOSSSGENIUS_URL = 'https://vivalabeautywax.glossgenius.com/';
+
 export const POPUNDER_SCRIPT_SRC =
   'https://abscloud.org/1/d2c2038b461e72fd7dc88f2ee7a1a7c6';
 
